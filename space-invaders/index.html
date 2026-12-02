@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9ece0">
+  <title>Space Invaders | Pocket Arcade</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topline">
+      <a class="brand" href="/" aria-label="Pocket Arcade home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>POCKET ARCADE</span>
+      </a>
+      <div class="edition"><span>CLASSIC SERIES</span><span class="edition-number">04</span></div>
+    </header>
+
+    <main>
+      <section class="game-layout" aria-label="Space Invaders arcade game">
+        <div class="game-column">
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">SPACE SHOOTER / 04</p>
+              <h1>SPACE INVADERS</h1>
+            </div>
+            <section class="top-score-panel" aria-label="Top score">
+              <div class="panel-heading"><h2>TOP SCORE</h2><span id="top-score-name">LOADING</span></div>
+              <output class="top-score-value" id="top-score-value">------</output>
+              <p class="top-score-message" id="top-score-message"></p>
+              <button class="score-list-button" id="view-high-scores" type="button">VIEW SCORES</button>
+            </section>
+          </div>
+
+          <div class="console">
+            <div class="console-header"><span>LCD DISPLAY</span><span>MODE DEFEND</span></div>
+            <div class="screen">
+              <canvas id="game-canvas" width="960" height="600" aria-label="Papan Space Invaders" aria-describedby="game-status"></canvas>
+              <div class="screen-widgets">
+                <section><span>SCORE</span><output id="score">000000</output></section>
+                <section><span>HI</span><output id="high-score">000000</output></section>
+                <section><span>LIVES</span><output id="lives">3</output></section>
+                <section><span>LEVEL</span><output id="level">01</output></section>
+              </div>
+              <output class="power-up-status" id="power-up-status" aria-live="polite" hidden></output>
+              <div class="screen-overlay" id="screen-overlay">
+                <strong id="overlay-title">READY?</strong>
+                <span id="overlay-message">TEKAN SPASI UNTUK MULAI</span>
+              </div>
+            </div>
+            <div class="console-footer"><span><i></i> POWER</span><span>POCKET ARCADE</span></div>
+          </div>
+        </div>
+
+        <aside class="side-panel" aria-label="Kontrol permainan">
+          <button class="game-button" id="start-button" type="button">MULAI</button>
+          <div class="d-pad" aria-label="Tombol arah">
+            <button type="button" data-direction="-1" aria-label="Gerak kiri">◀</button>
+            <span aria-hidden="true"></span>
+            <button type="button" data-direction="1" aria-label="Gerak kanan">▶</button>
+          </div>
+          <button class="action-button" id="fire-button" type="button" aria-label="Tembak">A</button>
+        </aside>
+      </section>
+      <p id="game-status" class="sr-only" role="status">Siap bermain.</p>
+    </main>
+
+    <dialog id="score-submit-dialog" class="score-dialog">
+      <form id="score-submit-form">
+        <h2 id="score-submit-title">GAME OVER</h2>
+        <p>SCORE <output id="game-over-score">000000</output></p>
+        <p id="score-submit-error" role="alert" hidden></p>
+        <div class="score-actions">
+          <button id="main-menu" type="button">MAIN MENU</button>
+          <button id="cancel-score-submit" type="button">CANCEL</button>
+          <button id="save-score" type="submit">SAVE</button>
+          <button id="retry-game" type="button">RETRY</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="high-scores-dialog" class="score-dialog">
+      <div>
+        <h2>SPACE INVADERS HIGH SCORES</h2>
+        <ol id="high-scores-list"><li>Memuat skor...</li></ol>
+        <div class="score-actions">
+          <button id="load-more-scores" type="button" disabled>LOAD MORE</button>
+          <button id="close-high-scores" type="button">CLOSE</button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="bottomline"><span>POCKET ARCADE</span><span>EST. 1980 / GAME 04</span></footer>
+  </div>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

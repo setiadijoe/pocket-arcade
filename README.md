@@ -7,6 +7,7 @@ same origin:
 - `/snake/`
 - `/tetris/`
 - `/breakout/`
+- `/space-invaders/`
 
 The name is stored in browser `localStorage` and prefilled in each game's score
 form. The games continue to accept edits to the name before submitting a score.

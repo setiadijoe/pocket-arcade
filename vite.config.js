@@ -23,7 +23,8 @@ export default defineConfig(({ mode }) => {
           home: resolve(root, "index.html"),
           breakout: resolve(root, "breakout/index.html"),
           snake: resolve(root, "snake/index.html"),
-          tetris: resolve(root, "tetris/index.html")
+          tetris: resolve(root, "tetris/index.html"),
+          invaders: resolve(root, "space-invaders/index.html")
         }
       }
     }

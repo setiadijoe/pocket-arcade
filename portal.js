@@ -63,7 +63,7 @@ for (const button of gameButtons) {
   button.addEventListener("click", () => {
     if (button.disabled) return;
     const game = button.dataset.game;
-    if (game !== "breakout" && game !== "snake" && game !== "tetris") {
+    if (game !== "breakout" && game !== "snake" && game !== "tetris" && game !== "space-invaders") {
       throw new Error(`Game tidak dikenal: ${game}`);
     }
     window.location.assign(`/${game}/`);
